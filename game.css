@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color:#fff1d2;background:#120d20;font:15px system-ui,sans-serif;--gold:#ffcf80;--line:#574063;--ink:#221731}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 34% 45%,#392351,transparent 71%),linear-gradient(120deg,#171125,#100c19);padding:36px 3vw 22px}
+main{max-width: min(1320px,calc(135vh + 110px));margin:auto}
+header,.row,.controls,.title,.clock,.goal{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between}
+header{margin-bottom:18px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(25px,3.2vw,48px);letter-spacing:-.04em}
+.logo{width:1.55em;font-size:clamp(28px,3vw,45px);color:var(--gold)}
+button{cursor:pointer;color:inherit;background:#38284a;border:1px solid #69507d;border-radius:9px;font:inherit;transition:background .15s,border-color .15s}
+button:hover,button:focus-visible{background:#513861;border-color:var(--gold)}
+.controls{gap:5px}
+.controls button{min-width:37px;height:35px;font-weight:600;font-size:14px}
+.active{color:#281932;background:var(--gold)!important;border-color:var(--gold)}
+.clock{font:21px Georgia;color:var(--gold);margin-right:12px;font-variant-numeric:tabular-nums}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) clamp(304px,27vw,374px);gap:18px}
+.room,aside,footer,dialog{background:var(--ink);border:1px solid #725579;border-radius:17px;overflow:hidden;box-shadow:0 10px 32px #09041355}
+.room{position:relative;display:flex;flex-direction:column;border-color:#96704e}
+.stage{position:relative;flex:1;min-height:0;background:center/100% 100% url(./academy.png);aspect-ratio:1.5;width:100%;isolation:isolate}
+canvas{image-rendering:pixelated}
+.student{position:absolute;background:none!important;border:0;transform:translate(-50%,-100%);width:12%;padding:0;line-height:0;filter:drop-shadow(0 4px 2px #190e2980)}
+.student canvas{width:100%}
+.student.selected:before{content:'✦';position:absolute;top:-16%;left:50%;transform:translateX(-50%);color:#fff58a;text-shadow:0 1px 3px #7f331c,0 0 12px orange;font-size:24px;animation:bob 1s infinite alternate}
+@keyframes bob{to{margin-top:-5px}}
+.student span{position:absolute;left:50%;top:97%;transform:translateX(-50%);white-space:nowrap;background:#1a102beb;border:1px solid var(--c);color:white;padding:3px 9px;border-radius:30px;font:600 clamp(10px,1vw,14px) system-ui}
+.student:hover span,.student.selected span{background:var(--c);color:#22162c}
+.goal{padding:14px 18px;font-size:14px;background:#2c1e39;flex-wrap:wrap;gap:7px}
+.goal strong{color:var(--gold);margin-left:auto}
+#stars{letter-spacing:3px;color:var(--gold)}
+aside{padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+h2{font-size:25px}
+small,.label{font:700 11px system-ui;letter-spacing:.13em;text-transform:uppercase;color:#cfb7db}
+.card{display:flex;align-items:center;text-align:left;width:100%;padding:9px 10px;gap:11px;background:#2c203c;border-color:#493757;margin-top:8px;position:relative}
+.card.chosen{border-color:var(--c);background:linear-gradient(105deg,color-mix(in srgb,var(--c) 18%,#241933),#302240)}
+.card canvas{width:21%;border-radius:8px;background:#1b1129}
+.info{flex:1;min-width:0}
+b{font: bold 19px Georgia;color:var(--c)}
+.status{font-size:12px;color:#edddf3}
+.meters{display:flex;align-items:center;gap:5px;margin-top:6px;color:#f69ab0;font-size:13px}
+i{height:6px;flex:1;border-radius:5px;background:#150e23;overflow:hidden}
+i:after{content:'';display:block;width:var(--v);height:100%;background:var(--bar,#fa93ab);border-radius:5px}
+i+i{--bar:#8adeca}
+.meters em{color:#90e6d7;font-style:normal}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+#actions button{display:flex;align-items:center;gap:7px;padding:10px 8px;font-size:14px;font-weight:600}
+svg{display:block;width:1.4em;height:1.4em;color:var(--gold)}
+#hint{font-size:13px;color:#dbc8e5;min-height:36px;line-height:1.45;margin-top:9px}
+footer{margin-top:15px;display:flex;align-items:center;gap:18px;padding:14px 20px;font-size:14px;color:#e5d6ef}
+footer .label{color:var(--gold);white-space:nowrap}
+#log{flex:1}
+#history{background:none;border:none;color:var(--gold);white-space:nowrap}
+dialog{color:inherit;width:min(420px,92vw);padding:25px;line-height:1.6;overflow:auto;max-height:85vh}
+dialog::backdrop{background:#0d061ccc}
+dialog p{margin:12px 0}
+dialog button{padding:8px 18px;margin:6px 6px 0 0}
+@media(min-width:901px) and (max-height:735px){body{padding-top:30px}header{margin-bottom:10px}aside{padding:12px;gap:7px}.card{padding:6px 9px}.card canvas{width:18%}#actions button{padding:7px}footer{margin-top:10px;padding:10px 16px}.goal{padding:10px 14px}h1{font-size:32px}}
+@media(max-width:900px){main{max-width:700px}.layout{grid-template-columns:1fr;gap:12px}header{flex-wrap:wrap;gap:8px;margin-bottom:12px}.stage{flex:none}.controls{margin-left:auto}aside{padding:14px}.card canvas{max-width:52px}.goal{font-size:13px;padding:10px}footer{flex-wrap:wrap;gap:6px;padding:12px}#log{flex-basis:100%;order:3}#history{margin-left:auto}.student{width:14%}.clock{font-size:18px}.student.selected:before{font-size:17px}}
+@media(max-width:550px){.controls{width:100%}.clock{margin-right:auto}.goal strong{margin-left:0}#stars{margin-left:auto}.title{margin:auto}h1{font-size:30px}aside{display:contents}#roster{display:flex;gap:5px}.card{display:block;text-align:center;padding:5px 3px;margin:0}.card canvas{width:42%}.card .row{display:block}.status{display:block;font-size:11px}.meters{margin:0 3px}.panelhead{display:none}#hint{min-height:0}#actions button{justify-content:center}.student span{padding:2px 5px}}

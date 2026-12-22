@@ -1,32 +1,17 @@
-# My Advent of AI Slop entry
+# Nightshade Academy
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+[Play Day 19 — Your own Sims](https://malgorzatapiotrowska-art.github.io/advent-of-slop-19-your-own-sims/)
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Help Poppy, Luna and Ivy earn six stars before midnight. Select a witch and give her an action, or watch the class make its own decisions. Studying makes the next spell safe. An unprepared witch might float away or spend a few seconds as a frog.
 
-## Publishing
+A night lasts two minutes at normal speed. Open the journal for a recap, or use the question mark for help and a fresh start.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+The [Advent of AI Slop template](https://github.com/QuesmaOrg/advent-of-slop-template) supplies the badge and deployment workflow. The classroom is an original [OpenAI image generation](https://openai.com/index/image-generation-api/). Characters and icons are drawn in code. No external data or audio.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+GPT-6 in Codex wrote the simulation, Canvas sprites, and responsive interface. Exact token usage was unavailable. The sharing image is a 1200 × 630 screenshot of gameplay.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
-
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+Run `pnpm install`, then `pnpm dev`. Use `pnpm build` for production.
